@@ -1,0 +1,3176 @@
+{
+  "project": "APSAT",
+  "dataset": {
+    "source": "Airline Passenger Satisfaction survey (Kaggle, train split), Data sheet of the course workbook",
+    "raw_rows": 103905,
+    "clean_rows": 103893,
+    "satisfied_pct": 43.33,
+    "feature_sets": {
+      "Survey ratings + profile": [
+        "wifi",
+        "time_convenience",
+        "online_booking",
+        "gate_location",
+        "food_drink",
+        "online_boarding",
+        "seat_comfort",
+        "entertainment",
+        "onboard_service",
+        "leg_room",
+        "baggage",
+        "checkin",
+        "inflight_service",
+        "cleanliness",
+        "is_male",
+        "is_loyal",
+        "age",
+        "is_business_trip",
+        "is_business_class",
+        "is_eco_plus",
+        "log_flight_distance",
+        "log_departure_delay",
+        "log_arrival_delay"
+      ],
+      "Survey ratings only": [
+        "wifi",
+        "time_convenience",
+        "online_booking",
+        "gate_location",
+        "food_drink",
+        "online_boarding",
+        "seat_comfort",
+        "entertainment",
+        "onboard_service",
+        "leg_room",
+        "baggage",
+        "checkin",
+        "inflight_service",
+        "cleanliness"
+      ],
+      "Booking and flight data only": [
+        "is_male",
+        "is_loyal",
+        "age",
+        "is_business_trip",
+        "is_business_class",
+        "is_eco_plus",
+        "log_flight_distance",
+        "log_departure_delay",
+        "log_arrival_delay"
+      ]
+    }
+  },
+  "primary_kpis": {
+    "raw_mean_rating_correlation": 1.0,
+    "clean_mean_rating_correlation": 0.2004,
+    "lgbm_auc_survey": 0.9955,
+    "logit_auc_survey": 0.9655,
+    "lgbm_auc_booking_only": 0.8684,
+    "wifi_near_deterministic_share_pct": 38.1181,
+    "satisfied_on_time_pct": 47.27,
+    "satisfied_16_60_min_pct": 35.49
+  },
+  "audit": [
+    {
+      "check": "Impossible value or unknown label (sentinel 1e8, 'MMMMM', 'XXXXXXXX')",
+      "count": 6,
+      "action": "row removed"
+    },
+    {
+      "check": "Missing target, category, rating, age, distance or departure delay",
+      "count": 6,
+      "action": "row removed"
+    },
+    {
+      "check": "Missing arrival delay",
+      "count": 310,
+      "action": "filled with departure delay"
+    },
+    {
+      "check": "Rating 0 ('not applicable' in the questionnaire)",
+      "count": 15930,
+      "action": "kept as missing, not as a low score"
+    }
+  ],
+  "discrimination": [
+    {
+      "feature_set": "Survey ratings + profile",
+      "model": "Logistic regression",
+      "auc": 0.9655,
+      "pr_auc": 0.9585,
+      "brier": 0.0707,
+      "accuracy_pct": 90.4132
+    },
+    {
+      "feature_set": "Survey ratings + profile",
+      "model": "LightGBM",
+      "auc": 0.9955,
+      "pr_auc": 0.9947,
+      "brier": 0.025,
+      "accuracy_pct": 96.5243
+    },
+    {
+      "feature_set": "Survey ratings only",
+      "model": "Logistic regression",
+      "auc": 0.9257,
+      "pr_auc": 0.9106,
+      "brier": 0.1069,
+      "accuracy_pct": 85.1713
+    },
+    {
+      "feature_set": "Survey ratings only",
+      "model": "LightGBM",
+      "auc": 0.9913,
+      "pr_auc": 0.99,
+      "brier": 0.0348,
+      "accuracy_pct": 95.0439
+    },
+    {
+      "feature_set": "Booking and flight data only",
+      "model": "Logistic regression",
+      "auc": 0.8461,
+      "pr_auc": 0.7714,
+      "brier": 0.1532,
+      "accuracy_pct": 78.9023
+    },
+    {
+      "feature_set": "Booking and flight data only",
+      "model": "LightGBM",
+      "auc": 0.8684,
+      "pr_auc": 0.807,
+      "brier": 0.1421,
+      "accuracy_pct": 80.4462
+    }
+  ],
+  "segments": [
+    {
+      "segment": "Business trip, Business class",
+      "passengers": 47501,
+      "satisfied_pct": 72.03,
+      "loyal_pct": 84.54,
+      "mean_age": 41.72,
+      "median_distance": 1633.0
+    },
+    {
+      "segment": "Business trip, Economy",
+      "passengers": 24145,
+      "satisfied_pct": 31.19,
+      "loyal_pct": 52.5,
+      "mean_age": 36.24,
+      "median_distance": 577.0
+    },
+    {
+      "segment": "Personal trip",
+      "passengers": 32247,
+      "satisfied_pct": 10.17,
+      "loyal_pct": 99.49,
+      "mean_age": 38.29,
+      "median_distance": 628.0
+    }
+  ],
+  "delays": [
+    {
+      "segment": "All passengers",
+      "delay_band": "On time",
+      "passengers": 58269,
+      "satisfied_pct": 47.27
+    },
+    {
+      "segment": "All passengers",
+      "delay_band": "1-15 min",
+      "passengers": 21855,
+      "satisfied_pct": 41.29
+    },
+    {
+      "segment": "All passengers",
+      "delay_band": "16-60 min",
+      "passengers": 16375,
+      "satisfied_pct": 35.49
+    },
+    {
+      "segment": "All passengers",
+      "delay_band": "61-180 min",
+      "passengers": 6301,
+      "satisfied_pct": 35.63
+    },
+    {
+      "segment": "All passengers",
+      "delay_band": "> 180 min",
+      "passengers": 1093,
+      "satisfied_pct": 36.32
+    },
+    {
+      "segment": "Business trip, Business class",
+      "delay_band": "On time",
+      "passengers": 27060,
+      "satisfied_pct": 75.52
+    },
+    {
+      "segment": "Business trip, Business class",
+      "delay_band": "1-15 min",
+      "passengers": 10024,
+      "satisfied_pct": 69.98
+    },
+    {
+      "segment": "Business trip, Business class",
+      "delay_band": "16-60 min",
+      "passengers": 7268,
+      "satisfied_pct": 64.87
+    },
+    {
+      "segment": "Business trip, Business class",
+      "delay_band": "61-180 min",
+      "passengers": 2673,
+      "satisfied_pct": 65.06
+    },
+    {
+      "segment": "Business trip, Business class",
+      "delay_band": "> 180 min",
+      "passengers": 476,
+      "satisfied_pct": 64.71
+    },
+    {
+      "segment": "Business trip, Economy",
+      "delay_band": "On time",
+      "passengers": 12979,
+      "satisfied_pct": 36.39
+    },
+    {
+      "segment": "Business trip, Economy",
+      "delay_band": "1-15 min",
+      "passengers": 5135,
+      "satisfied_pct": 27.89
+    },
+    {
+      "segment": "Business trip, Economy",
+      "delay_band": "16-60 min",
+      "passengers": 4080,
+      "satisfied_pct": 21.96
+    },
+    {
+      "segment": "Business trip, Economy",
+      "delay_band": "61-180 min",
+      "passengers": 1653,
+      "satisfied_pct": 24.44
+    },
+    {
+      "segment": "Business trip, Economy",
+      "delay_band": "> 180 min",
+      "passengers": 298,
+      "satisfied_pct": 25.17
+    },
+    {
+      "segment": "Personal trip",
+      "delay_band": "On time",
+      "passengers": 18230,
+      "satisfied_pct": 13.08
+    },
+    {
+      "segment": "Personal trip",
+      "delay_band": "1-15 min",
+      "passengers": 6696,
+      "satisfied_pct": 8.63
+    },
+    {
+      "segment": "Personal trip",
+      "delay_band": "16-60 min",
+      "passengers": 5027,
+      "satisfied_pct": 4.0
+    },
+    {
+      "segment": "Personal trip",
+      "delay_band": "61-180 min",
+      "passengers": 1975,
+      "satisfied_pct": 5.16
+    },
+    {
+      "segment": "Personal trip",
+      "delay_band": "> 180 min",
+      "passengers": 319,
+      "satisfied_pct": 4.39
+    }
+  ],
+  "drivers": [
+    {
+      "segment": "Business trip, Business class",
+      "driver": "wifi",
+      "log_odds_per_point": 0.1662,
+      "mean_rating": 2.9033,
+      "not_applicable_pct": 4.0547
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "time_convenience",
+      "log_odds_per_point": -0.0586,
+      "mean_rating": 3.0123,
+      "not_applicable_pct": 4.6231
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "online_booking",
+      "log_odds_per_point": 0.2067,
+      "mean_rating": 3.0589,
+      "not_applicable_pct": 4.1873
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "gate_location",
+      "log_odds_per_point": -0.1618,
+      "mean_rating": 2.9854,
+      "not_applicable_pct": 0.0021
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "food_drink",
+      "log_odds_per_point": -0.1088,
+      "mean_rating": 3.3349,
+      "not_applicable_pct": 0.0589
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "online_boarding",
+      "log_odds_per_point": 1.0504,
+      "mean_rating": 3.7777,
+      "not_applicable_pct": 1.04
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "seat_comfort",
+      "log_odds_per_point": 0.1968,
+      "mean_rating": 3.7746,
+      "not_applicable_pct": 0.0021
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "entertainment",
+      "log_odds_per_point": 0.4409,
+      "mean_rating": 3.6642,
+      "not_applicable_pct": 0.0126
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "onboard_service",
+      "log_odds_per_point": 0.4425,
+      "mean_rating": 3.7039,
+      "not_applicable_pct": 0.0063
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "leg_room",
+      "log_odds_per_point": 0.4625,
+      "mean_rating": 3.6861,
+      "not_applicable_pct": 0.1516
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "baggage",
+      "log_odds_per_point": 0.0608,
+      "mean_rating": 3.8657,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "checkin",
+      "log_odds_per_point": 0.3462,
+      "mean_rating": 3.5276,
+      "not_applicable_pct": 0.0021
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "inflight_service",
+      "log_odds_per_point": -0.0134,
+      "mean_rating": 3.8681,
+      "not_applicable_pct": 0.0063
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "cleanliness",
+      "log_odds_per_point": 0.247,
+      "mean_rating": 3.4894,
+      "not_applicable_pct": 0.0084
+    },
+    {
+      "segment": "Business trip, Business class",
+      "driver": "log_arrival_delay",
+      "log_odds_per_point": -0.1004,
+      "mean_rating": NaN,
+      "not_applicable_pct": NaN
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "wifi",
+      "log_odds_per_point": 2.0939,
+      "mean_rating": 2.9619,
+      "not_applicable_pct": 2.1785
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "time_convenience",
+      "log_odds_per_point": 0.0505,
+      "mean_rating": 2.9093,
+      "not_applicable_pct": 9.2566
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "online_booking",
+      "log_odds_per_point": -0.1145,
+      "mean_rating": 2.8688,
+      "not_applicable_pct": 2.866
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "gate_location",
+      "log_odds_per_point": 0.0256,
+      "mean_rating": 3.0383,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "food_drink",
+      "log_odds_per_point": -0.0725,
+      "mean_rating": 3.1163,
+      "not_applicable_pct": 0.1118
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "online_boarding",
+      "log_odds_per_point": 0.1704,
+      "mean_rating": 2.9678,
+      "not_applicable_pct": 2.4767
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "seat_comfort",
+      "log_odds_per_point": 0.0799,
+      "mean_rating": 3.1069,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "entertainment",
+      "log_odds_per_point": 0.1776,
+      "mean_rating": 3.1513,
+      "not_applicable_pct": 0.0331
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "onboard_service",
+      "log_odds_per_point": 0.2081,
+      "mean_rating": 2.8954,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "leg_room",
+      "log_odds_per_point": 0.0103,
+      "mean_rating": 3.0663,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "baggage",
+      "log_odds_per_point": -0.0791,
+      "mean_rating": 3.2453,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "checkin",
+      "log_odds_per_point": 0.2665,
+      "mean_rating": 2.8227,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "inflight_service",
+      "log_odds_per_point": -0.096,
+      "mean_rating": 3.2458,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "cleanliness",
+      "log_odds_per_point": -0.0077,
+      "mean_rating": 3.0955,
+      "not_applicable_pct": 0.0331
+    },
+    {
+      "segment": "Business trip, Economy",
+      "driver": "log_arrival_delay",
+      "log_odds_per_point": -0.1608,
+      "mean_rating": NaN,
+      "not_applicable_pct": NaN
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "wifi",
+      "log_odds_per_point": 6.6995,
+      "mean_rating": 2.5736,
+      "not_applicable_pct": 2.0188
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "time_convenience",
+      "log_odds_per_point": -0.0511,
+      "mean_rating": 3.7519,
+      "not_applicable_pct": 2.6948
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "online_booking",
+      "log_odds_per_point": 0.0569,
+      "mean_rating": 2.6255,
+      "not_applicable_pct": 5.5974
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "gate_location",
+      "log_odds_per_point": -0.0457,
+      "mean_rating": 2.9184,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "food_drink",
+      "log_odds_per_point": -0.0648,
+      "mean_rating": 3.0813,
+      "not_applicable_pct": 0.1613
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "online_boarding",
+      "log_odds_per_point": -0.0697,
+      "mean_rating": 2.9191,
+      "not_applicable_pct": 4.1399
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "seat_comfort",
+      "log_odds_per_point": 0.0412,
+      "mean_rating": 3.1948,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "entertainment",
+      "log_odds_per_point": -0.0151,
+      "mean_rating": 3.0637,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "onboard_service",
+      "log_odds_per_point": 0.0044,
+      "mean_rating": 3.2737,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "leg_room",
+      "log_odds_per_point": -0.0263,
+      "mean_rating": 3.1176,
+      "not_applicable_pct": 1.2404
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "baggage",
+      "log_odds_per_point": 0.0164,
+      "mean_rating": 3.5767,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "checkin",
+      "log_odds_per_point": 0.01,
+      "mean_rating": 3.3359,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "inflight_service",
+      "log_odds_per_point": 0.0333,
+      "mean_rating": 3.6008,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "cleanliness",
+      "log_odds_per_point": 0.0702,
+      "mean_rating": 3.1314,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "segment": "Personal trip",
+      "driver": "log_arrival_delay",
+      "log_odds_per_point": -0.2876,
+      "mean_rating": NaN,
+      "not_applicable_pct": NaN
+    }
+  ],
+  "uplift_points": [
+    {
+      "driver": "wifi",
+      "Business trip, Business class": 4.153,
+      "Business trip, Economy": 14.767,
+      "Personal trip": 18.223
+    },
+    {
+      "driver": "time_convenience",
+      "Business trip, Business class": -0.395,
+      "Business trip, Economy": -0.134,
+      "Personal trip": -0.237
+    },
+    {
+      "driver": "online_booking",
+      "Business trip, Business class": 0.0,
+      "Business trip, Economy": 0.274,
+      "Personal trip": 0.399
+    },
+    {
+      "driver": "gate_location",
+      "Business trip, Business class": -1.234,
+      "Business trip, Economy": 0.029,
+      "Personal trip": -0.092
+    },
+    {
+      "driver": "food_drink",
+      "Business trip, Business class": 0.05,
+      "Business trip, Economy": 0.076,
+      "Personal trip": -0.042
+    },
+    {
+      "driver": "online_boarding",
+      "Business trip, Business class": 5.347,
+      "Business trip, Economy": 6.546,
+      "Personal trip": 0.027
+    },
+    {
+      "driver": "seat_comfort",
+      "Business trip, Business class": 3.085,
+      "Business trip, Economy": 3.737,
+      "Personal trip": 0.056
+    },
+    {
+      "driver": "entertainment",
+      "Business trip, Business class": 0.517,
+      "Business trip, Economy": 1.022,
+      "Personal trip": -0.013
+    },
+    {
+      "driver": "onboard_service",
+      "Business trip, Business class": 0.78,
+      "Business trip, Economy": 2.757,
+      "Personal trip": -0.023
+    },
+    {
+      "driver": "leg_room",
+      "Business trip, Business class": 0.682,
+      "Business trip, Economy": 0.219,
+      "Personal trip": -0.01
+    },
+    {
+      "driver": "baggage",
+      "Business trip, Business class": 2.609,
+      "Business trip, Economy": 6.776,
+      "Personal trip": 0.018
+    },
+    {
+      "driver": "checkin",
+      "Business trip, Business class": 3.005,
+      "Business trip, Economy": 5.762,
+      "Personal trip": 0.084
+    },
+    {
+      "driver": "inflight_service",
+      "Business trip, Business class": 2.328,
+      "Business trip, Economy": 6.527,
+      "Personal trip": 0.028
+    },
+    {
+      "driver": "cleanliness",
+      "Business trip, Business class": 1.889,
+      "Business trip, Economy": 2.822,
+      "Personal trip": 0.012
+    }
+  ],
+  "rating_cells": [
+    {
+      "rating": "wifi",
+      "segment": "Business trip, Business class",
+      "level": 0,
+      "passengers": 1926,
+      "satisfied_pct": 100.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "wifi",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 8654,
+      "satisfied_pct": 67.06,
+      "near_deterministic": false
+    },
+    {
+      "rating": "wifi",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 10484,
+      "satisfied_pct": 58.07,
+      "near_deterministic": false
+    },
+    {
+      "rating": "wifi",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 10217,
+      "satisfied_pct": 59.45,
+      "near_deterministic": false
+    },
+    {
+      "rating": "wifi",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 9054,
+      "satisfied_pct": 79.82,
+      "near_deterministic": false
+    },
+    {
+      "rating": "wifi",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 7166,
+      "satisfied_pct": 99.01,
+      "near_deterministic": true
+    },
+    {
+      "rating": "wifi",
+      "segment": "Business trip, Economy",
+      "level": 0,
+      "passengers": 526,
+      "satisfied_pct": 98.48,
+      "near_deterministic": false
+    },
+    {
+      "rating": "wifi",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 3377,
+      "satisfied_pct": 0.09,
+      "near_deterministic": true
+    },
+    {
+      "rating": "wifi",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 5770,
+      "satisfied_pct": 5.81,
+      "near_deterministic": false
+    },
+    {
+      "rating": "wifi",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 5849,
+      "satisfied_pct": 6.98,
+      "near_deterministic": false
+    },
+    {
+      "rating": "wifi",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 5621,
+      "satisfied_pct": 58.69,
+      "near_deterministic": false
+    },
+    {
+      "rating": "wifi",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 3002,
+      "satisfied_pct": 98.83,
+      "near_deterministic": false
+    },
+    {
+      "rating": "wifi",
+      "segment": "Personal trip",
+      "level": 0,
+      "passengers": 651,
+      "satisfied_pct": 100.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "wifi",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 5806,
+      "satisfied_pct": 0.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "wifi",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 9575,
+      "satisfied_pct": 0.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "wifi",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 9800,
+      "satisfied_pct": 0.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "wifi",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 5114,
+      "satisfied_pct": 25.95,
+      "near_deterministic": false
+    },
+    {
+      "rating": "wifi",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 1301,
+      "satisfied_pct": 100.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Business trip, Business class",
+      "level": 0,
+      "passengers": 2196,
+      "satisfied_pct": 81.15,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 8607,
+      "satisfied_pct": 70.57,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 9211,
+      "satisfied_pct": 66.88,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 9261,
+      "satisfied_pct": 67.26,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 9472,
+      "satisfied_pct": 74.6,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 8754,
+      "satisfied_pct": 78.84,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Business trip, Economy",
+      "level": 0,
+      "passengers": 2235,
+      "satisfied_pct": 29.4,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 4162,
+      "satisfied_pct": 28.42,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 4917,
+      "satisfied_pct": 24.16,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 4904,
+      "satisfied_pct": 26.55,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 4600,
+      "satisfied_pct": 35.54,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 3327,
+      "satisfied_pct": 47.04,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Personal trip",
+      "level": 0,
+      "passengers": 869,
+      "satisfied_pct": 9.32,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 2728,
+      "satisfied_pct": 10.41,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 3061,
+      "satisfied_pct": 10.09,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 3799,
+      "satisfied_pct": 9.0,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 11470,
+      "satisfied_pct": 10.48,
+      "near_deterministic": false
+    },
+    {
+      "rating": "time_convenience",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 10320,
+      "satisfied_pct": 10.28,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Business trip, Business class",
+      "level": 0,
+      "passengers": 1989,
+      "satisfied_pct": 90.7,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 7867,
+      "satisfied_pct": 69.51,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 9351,
+      "satisfied_pct": 65.53,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 9505,
+      "satisfied_pct": 65.7,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 9813,
+      "satisfied_pct": 75.23,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 8976,
+      "satisfied_pct": 80.06,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Business trip, Economy",
+      "level": 0,
+      "passengers": 692,
+      "satisfied_pct": 70.52,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 4244,
+      "satisfied_pct": 25.07,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 5644,
+      "satisfied_pct": 20.18,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 5693,
+      "satisfied_pct": 21.06,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 4690,
+      "satisfied_pct": 39.1,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 3182,
+      "satisfied_pct": 56.76,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Personal trip",
+      "level": 0,
+      "passengers": 1805,
+      "satisfied_pct": 38.12,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 5413,
+      "satisfied_pct": 1.07,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 9023,
+      "satisfied_pct": 0.37,
+      "near_deterministic": true
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 9250,
+      "satisfied_pct": 1.01,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 5064,
+      "satisfied_pct": 23.16,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_booking",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 1692,
+      "satisfied_pct": 72.93,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Business trip, Business class",
+      "level": 0,
+      "passengers": 1,
+      "satisfied_pct": 100.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 9100,
+      "satisfied_pct": 73.68,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 9453,
+      "satisfied_pct": 72.82,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 10469,
+      "satisfied_pct": 68.7,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 9996,
+      "satisfied_pct": 70.58,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 8482,
+      "satisfied_pct": 75.17,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 3706,
+      "satisfied_pct": 40.5,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 4172,
+      "satisfied_pct": 35.38,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 6872,
+      "satisfied_pct": 23.12,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 6282,
+      "satisfied_pct": 25.5,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 3113,
+      "satisfied_pct": 43.75,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 4755,
+      "satisfied_pct": 10.45,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 5831,
+      "satisfied_pct": 10.38,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 11235,
+      "satisfied_pct": 10.16,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 8142,
+      "satisfied_pct": 10.19,
+      "near_deterministic": false
+    },
+    {
+      "rating": "gate_location",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 2284,
+      "satisfied_pct": 9.02,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Business trip, Business class",
+      "level": 0,
+      "passengers": 28,
+      "satisfied_pct": 60.71,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 4077,
+      "satisfied_pct": 35.39,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 10113,
+      "satisfied_pct": 68.89,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 10225,
+      "satisfied_pct": 69.86,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 11951,
+      "satisfied_pct": 79.75,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 11107,
+      "satisfied_pct": 82.04,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Business trip, Economy",
+      "level": 0,
+      "passengers": 27,
+      "satisfied_pct": 55.56,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 3734,
+      "satisfied_pct": 16.58,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 4891,
+      "satisfied_pct": 18.28,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 5059,
+      "satisfied_pct": 20.18,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 5704,
+      "satisfied_pct": 44.55,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 4730,
+      "satisfied_pct": 51.59,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Personal trip",
+      "level": 0,
+      "passengers": 52,
+      "satisfied_pct": 34.62,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 5026,
+      "satisfied_pct": 10.07,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 6979,
+      "satisfied_pct": 9.57,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 7014,
+      "satisfied_pct": 9.61,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 6702,
+      "satisfied_pct": 10.67,
+      "near_deterministic": false
+    },
+    {
+      "rating": "food_drink",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 6474,
+      "satisfied_pct": 10.78,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Business trip, Business class",
+      "level": 0,
+      "passengers": 494,
+      "satisfied_pct": 82.19,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 2736,
+      "satisfied_pct": 37.39,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 4680,
+      "satisfied_pct": 29.51,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 7182,
+      "satisfied_pct": 29.77,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 18111,
+      "satisfied_pct": 83.02,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 14298,
+      "satisfied_pct": 99.52,
+      "near_deterministic": true
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Business trip, Economy",
+      "level": 0,
+      "passengers": 598,
+      "satisfied_pct": 76.76,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 3389,
+      "satisfied_pct": 10.45,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 5424,
+      "satisfied_pct": 9.48,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 6165,
+      "satisfied_pct": 9.65,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 5695,
+      "satisfied_pct": 50.99,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 2874,
+      "satisfied_pct": 94.08,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Personal trip",
+      "level": 0,
+      "passengers": 1335,
+      "satisfied_pct": 36.4,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 4567,
+      "satisfied_pct": 2.1,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 7399,
+      "satisfied_pct": 1.68,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 8455,
+      "satisfied_pct": 2.67,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 6951,
+      "satisfied_pct": 17.61,
+      "near_deterministic": false
+    },
+    {
+      "rating": "online_boarding",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 3540,
+      "satisfied_pct": 31.72,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Business trip, Business class",
+      "level": 0,
+      "passengers": 1,
+      "satisfied_pct": 0.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 3246,
+      "satisfied_pct": 46.61,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 4597,
+      "satisfied_pct": 41.4,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 6840,
+      "satisfied_pct": 32.27,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 17751,
+      "satisfied_pct": 81.32,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 15066,
+      "satisfied_pct": 93.95,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 3662,
+      "satisfied_pct": 18.13,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 4696,
+      "satisfied_pct": 18.29,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 5519,
+      "satisfied_pct": 20.84,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 5934,
+      "satisfied_pct": 42.47,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 4334,
+      "satisfied_pct": 53.92,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 5166,
+      "satisfied_pct": 10.03,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 5601,
+      "satisfied_pct": 10.3,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 6334,
+      "satisfied_pct": 9.44,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 8078,
+      "satisfied_pct": 10.75,
+      "near_deterministic": false
+    },
+    {
+      "rating": "seat_comfort",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 7068,
+      "satisfied_pct": 10.16,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Business trip, Business class",
+      "level": 0,
+      "passengers": 6,
+      "satisfied_pct": 0.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 3447,
+      "satisfied_pct": 23.82,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 6159,
+      "satisfied_pct": 38.37,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 7258,
+      "satisfied_pct": 49.6,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 16662,
+      "satisfied_pct": 86.74,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 13969,
+      "satisfied_pct": 92.89,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Business trip, Economy",
+      "level": 0,
+      "passengers": 8,
+      "satisfied_pct": 0.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 3450,
+      "satisfied_pct": 9.71,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 4877,
+      "satisfied_pct": 14.91,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 5092,
+      "satisfied_pct": 17.48,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 6006,
+      "satisfied_pct": 47.62,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 4712,
+      "satisfied_pct": 57.68,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 5580,
+      "satisfied_pct": 10.56,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 6597,
+      "satisfied_pct": 10.19,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 6788,
+      "satisfied_pct": 10.0,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 6754,
+      "satisfied_pct": 10.16,
+      "near_deterministic": false
+    },
+    {
+      "rating": "entertainment",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 6528,
+      "satisfied_pct": 10.0,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Business trip, Business class",
+      "level": 0,
+      "passengers": 3,
+      "satisfied_pct": 0.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 3017,
+      "satisfied_pct": 26.68,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 5061,
+      "satisfied_pct": 41.36,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 8831,
+      "satisfied_pct": 55.71,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 16651,
+      "satisfied_pct": 82.5,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 13938,
+      "satisfied_pct": 90.82,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 4622,
+      "satisfied_pct": 22.63,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 5106,
+      "satisfied_pct": 23.99,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 5578,
+      "satisfied_pct": 25.55,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 5853,
+      "satisfied_pct": 33.54,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 2986,
+      "satisfied_pct": 62.66,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 4231,
+      "satisfied_pct": 10.61,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 4513,
+      "satisfied_pct": 9.66,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 8421,
+      "satisfied_pct": 10.25,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 8362,
+      "satisfied_pct": 10.4,
+      "near_deterministic": false
+    },
+    {
+      "rating": "onboard_service",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 6720,
+      "satisfied_pct": 9.84,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Business trip, Business class",
+      "level": 0,
+      "passengers": 72,
+      "satisfied_pct": 0.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 2563,
+      "satisfied_pct": 28.4,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 7025,
+      "satisfied_pct": 48.54,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 7267,
+      "satisfied_pct": 49.36,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 16454,
+      "satisfied_pct": 84.82,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 14120,
+      "satisfied_pct": 88.75,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 4083,
+      "satisfied_pct": 26.87,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 4969,
+      "satisfied_pct": 27.75,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 5049,
+      "satisfied_pct": 25.95,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 5353,
+      "satisfied_pct": 36.28,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 4691,
+      "satisfied_pct": 38.41,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Personal trip",
+      "level": 0,
+      "passengers": 400,
+      "satisfied_pct": 41.5,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 3706,
+      "satisfied_pct": 7.42,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 7529,
+      "satisfied_pct": 7.62,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 7779,
+      "satisfied_pct": 7.43,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 6980,
+      "satisfied_pct": 12.39,
+      "near_deterministic": false
+    },
+    {
+      "rating": "leg_room",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 5853,
+      "satisfied_pct": 14.03,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 2124,
+      "satisfied_pct": 37.43,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 4321,
+      "satisfied_pct": 43.81,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 6826,
+      "satisfied_pct": 44.55,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 18771,
+      "satisfied_pct": 78.53,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 15459,
+      "satisfied_pct": 88.91,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 2302,
+      "satisfied_pct": 46.09,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 3528,
+      "satisfied_pct": 32.57,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 7426,
+      "satisfied_pct": 15.97,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 7723,
+      "satisfied_pct": 27.44,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 3166,
+      "satisfied_pct": 63.64,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 2810,
+      "satisfied_pct": 10.6,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 3671,
+      "satisfied_pct": 9.86,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 6380,
+      "satisfied_pct": 10.02,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 10885,
+      "satisfied_pct": 10.27,
+      "near_deterministic": false
+    },
+    {
+      "rating": "baggage",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 8501,
+      "satisfied_pct": 10.14,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Business trip, Business class",
+      "level": 0,
+      "passengers": 1,
+      "satisfied_pct": 0.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "checkin",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 3936,
+      "satisfied_pct": 35.8,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 4083,
+      "satisfied_pct": 37.74,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 13842,
+      "satisfied_pct": 73.95,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 14260,
+      "satisfied_pct": 75.61,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 11379,
+      "satisfied_pct": 90.03,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 5136,
+      "satisfied_pct": 25.27,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 5045,
+      "satisfied_pct": 26.42,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 5625,
+      "satisfied_pct": 27.98,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 5643,
+      "satisfied_pct": 29.51,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 2696,
+      "satisfied_pct": 61.57,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 3818,
+      "satisfied_pct": 9.87,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 3765,
+      "satisfied_pct": 10.07,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 8975,
+      "satisfied_pct": 10.47,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 9146,
+      "satisfied_pct": 10.02,
+      "near_deterministic": false
+    },
+    {
+      "rating": "checkin",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 6543,
+      "satisfied_pct": 10.19,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Business trip, Business class",
+      "level": 0,
+      "passengers": 3,
+      "satisfied_pct": 0.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 2113,
+      "satisfied_pct": 36.2,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 4309,
+      "satisfied_pct": 43.88,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 6753,
+      "satisfied_pct": 44.84,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 18877,
+      "satisfied_pct": 78.52,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 15446,
+      "satisfied_pct": 88.73,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 2293,
+      "satisfied_pct": 44.96,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 3593,
+      "satisfied_pct": 33.2,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 7330,
+      "satisfied_pct": 16.55,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 7744,
+      "satisfied_pct": 27.16,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 3185,
+      "satisfied_pct": 62.48,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 2677,
+      "satisfied_pct": 9.64,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 3554,
+      "satisfied_pct": 10.33,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 6215,
+      "satisfied_pct": 9.81,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 11320,
+      "satisfied_pct": 10.62,
+      "near_deterministic": false
+    },
+    {
+      "rating": "inflight_service",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 8481,
+      "satisfied_pct": 9.93,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Business trip, Business class",
+      "level": 0,
+      "passengers": 4,
+      "satisfied_pct": 0.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Business trip, Business class",
+      "level": 1,
+      "passengers": 4431,
+      "satisfied_pct": 32.97,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Business trip, Business class",
+      "level": 2,
+      "passengers": 5242,
+      "satisfied_pct": 36.72,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Business trip, Business class",
+      "level": 3,
+      "passengers": 12116,
+      "satisfied_pct": 72.95,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Business trip, Business class",
+      "level": 4,
+      "passengers": 14067,
+      "satisfied_pct": 80.18,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Business trip, Business class",
+      "level": 5,
+      "passengers": 11641,
+      "satisfied_pct": 91.99,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Business trip, Economy",
+      "level": 0,
+      "passengers": 8,
+      "satisfied_pct": 0.0,
+      "near_deterministic": true
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Business trip, Economy",
+      "level": 1,
+      "passengers": 3763,
+      "satisfied_pct": 16.18,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Business trip, Economy",
+      "level": 2,
+      "passengers": 4916,
+      "satisfied_pct": 18.53,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Business trip, Economy",
+      "level": 3,
+      "passengers": 5182,
+      "satisfied_pct": 20.51,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Business trip, Economy",
+      "level": 4,
+      "passengers": 5805,
+      "satisfied_pct": 43.38,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Business trip, Economy",
+      "level": 5,
+      "passengers": 4471,
+      "satisfied_pct": 54.33,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Personal trip",
+      "level": 1,
+      "passengers": 5124,
+      "satisfied_pct": 10.6,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Personal trip",
+      "level": 2,
+      "passengers": 5969,
+      "satisfied_pct": 10.05,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Personal trip",
+      "level": 3,
+      "passengers": 7274,
+      "satisfied_pct": 9.76,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Personal trip",
+      "level": 4,
+      "passengers": 7306,
+      "satisfied_pct": 10.29,
+      "near_deterministic": false
+    },
+    {
+      "rating": "cleanliness",
+      "segment": "Personal trip",
+      "level": 5,
+      "passengers": 6574,
+      "satisfied_pct": 10.25,
+      "near_deterministic": false
+    }
+  ],
+  "rating_correlations": [
+    {
+      "rating_a": "wifi",
+      "rating_b": "time_convenience",
+      "raw_file": 1.0,
+      "cleaned": 0.3838
+    },
+    {
+      "rating_a": "wifi",
+      "rating_b": "online_booking",
+      "raw_file": 1.0,
+      "cleaned": 0.6866
+    },
+    {
+      "rating_a": "wifi",
+      "rating_b": "gate_location",
+      "raw_file": 1.0,
+      "cleaned": 0.3578
+    },
+    {
+      "rating_a": "wifi",
+      "rating_b": "food_drink",
+      "raw_file": 1.0,
+      "cleaned": 0.1437
+    },
+    {
+      "rating_a": "wifi",
+      "rating_b": "online_boarding",
+      "raw_file": 1.0,
+      "cleaned": 0.4663
+    },
+    {
+      "rating_a": "wifi",
+      "rating_b": "seat_comfort",
+      "raw_file": 1.0,
+      "cleaned": 0.1384
+    },
+    {
+      "rating_a": "wifi",
+      "rating_b": "entertainment",
+      "raw_file": 1.0,
+      "cleaned": 0.215
+    },
+    {
+      "rating_a": "wifi",
+      "rating_b": "onboard_service",
+      "raw_file": 1.0,
+      "cleaned": 0.1275
+    },
+    {
+      "rating_a": "wifi",
+      "rating_b": "leg_room",
+      "raw_file": 1.0,
+      "cleaned": 0.1545
+    },
+    {
+      "rating_a": "wifi",
+      "rating_b": "baggage",
+      "raw_file": 1.0,
+      "cleaned": 0.1201
+    },
+    {
+      "rating_a": "wifi",
+      "rating_b": "checkin",
+      "raw_file": 1.0,
+      "cleaned": 0.0618
+    },
+    {
+      "rating_a": "wifi",
+      "rating_b": "inflight_service",
+      "raw_file": 1.0,
+      "cleaned": 0.1094
+    },
+    {
+      "rating_a": "wifi",
+      "rating_b": "cleanliness",
+      "raw_file": 1.0,
+      "cleaned": 0.1479
+    },
+    {
+      "rating_a": "time_convenience",
+      "rating_b": "online_booking",
+      "raw_file": 1.0,
+      "cleaned": 0.5162
+    },
+    {
+      "rating_a": "time_convenience",
+      "rating_b": "gate_location",
+      "raw_file": 1.0,
+      "cleaned": 0.5053
+    },
+    {
+      "rating_a": "time_convenience",
+      "rating_b": "food_drink",
+      "raw_file": 1.0,
+      "cleaned": -0.0044
+    },
+    {
+      "rating_a": "time_convenience",
+      "rating_b": "online_boarding",
+      "raw_file": 1.0,
+      "cleaned": 0.0608
+    },
+    {
+      "rating_a": "time_convenience",
+      "rating_b": "seat_comfort",
+      "raw_file": 1.0,
+      "cleaned": -0.0079
+    },
+    {
+      "rating_a": "time_convenience",
+      "rating_b": "entertainment",
+      "raw_file": 1.0,
+      "cleaned": -0.0321
+    },
+    {
+      "rating_a": "time_convenience",
+      "rating_b": "onboard_service",
+      "raw_file": 1.0,
+      "cleaned": 0.0813
+    },
+    {
+      "rating_a": "time_convenience",
+      "rating_b": "leg_room",
+      "raw_file": 1.0,
+      "cleaned": -0.0013
+    },
+    {
+      "rating_a": "time_convenience",
+      "rating_b": "baggage",
+      "raw_file": 1.0,
+      "cleaned": 0.0838
+    },
+    {
+      "rating_a": "time_convenience",
+      "rating_b": "checkin",
+      "raw_file": 1.0,
+      "cleaned": 0.1246
+    },
+    {
+      "rating_a": "time_convenience",
+      "rating_b": "inflight_service",
+      "raw_file": 1.0,
+      "cleaned": 0.0845
+    },
+    {
+      "rating_a": "time_convenience",
+      "rating_b": "cleanliness",
+      "raw_file": 1.0,
+      "cleaned": 0.007
+    },
+    {
+      "rating_a": "online_booking",
+      "rating_b": "gate_location",
+      "raw_file": 1.0,
+      "cleaned": 0.5069
+    },
+    {
+      "rating_a": "online_booking",
+      "rating_b": "food_drink",
+      "raw_file": 1.0,
+      "cleaned": 0.0287
+    },
+    {
+      "rating_a": "online_booking",
+      "rating_b": "online_boarding",
+      "raw_file": 1.0,
+      "cleaned": 0.3692
+    },
+    {
+      "rating_a": "online_booking",
+      "rating_b": "seat_comfort",
+      "raw_file": 1.0,
+      "cleaned": 0.0308
+    },
+    {
+      "rating_a": "online_booking",
+      "rating_b": "entertainment",
+      "raw_file": 1.0,
+      "cleaned": 0.0343
+    },
+    {
+      "rating_a": "online_booking",
+      "rating_b": "onboard_service",
+      "raw_file": 1.0,
+      "cleaned": 0.0347
+    },
+    {
+      "rating_a": "online_booking",
+      "rating_b": "leg_room",
+      "raw_file": 1.0,
+      "cleaned": 0.0835
+    },
+    {
+      "rating_a": "online_booking",
+      "rating_b": "baggage",
+      "raw_file": 1.0,
+      "cleaned": 0.0281
+    },
+    {
+      "rating_a": "online_booking",
+      "rating_b": "checkin",
+      "raw_file": 1.0,
+      "cleaned": 0.0231
+    },
+    {
+      "rating_a": "online_booking",
+      "rating_b": "inflight_service",
+      "raw_file": 1.0,
+      "cleaned": 0.0273
+    },
+    {
+      "rating_a": "online_booking",
+      "rating_b": "cleanliness",
+      "raw_file": 1.0,
+      "cleaned": 0.017
+    },
+    {
+      "rating_a": "gate_location",
+      "rating_b": "food_drink",
+      "raw_file": 1.0,
+      "cleaned": -0.0015
+    },
+    {
+      "rating_a": "gate_location",
+      "rating_b": "online_boarding",
+      "raw_file": 1.0,
+      "cleaned": -0.0036
+    },
+    {
+      "rating_a": "gate_location",
+      "rating_b": "seat_comfort",
+      "raw_file": 1.0,
+      "cleaned": 0.0037
+    },
+    {
+      "rating_a": "gate_location",
+      "rating_b": "entertainment",
+      "raw_file": 1.0,
+      "cleaned": 0.0035
+    },
+    {
+      "rating_a": "gate_location",
+      "rating_b": "onboard_service",
+      "raw_file": 1.0,
+      "cleaned": -0.0284
+    },
+    {
+      "rating_a": "gate_location",
+      "rating_b": "leg_room",
+      "raw_file": 1.0,
+      "cleaned": -0.0064
+    },
+    {
+      "rating_a": "gate_location",
+      "rating_b": "baggage",
+      "raw_file": 1.0,
+      "cleaned": 0.0022
+    },
+    {
+      "rating_a": "gate_location",
+      "rating_b": "checkin",
+      "raw_file": 1.0,
+      "cleaned": -0.0354
+    },
+    {
+      "rating_a": "gate_location",
+      "rating_b": "inflight_service",
+      "raw_file": 1.0,
+      "cleaned": 0.0017
+    },
+    {
+      "rating_a": "gate_location",
+      "rating_b": "cleanliness",
+      "raw_file": 1.0,
+      "cleaned": -0.0038
+    },
+    {
+      "rating_a": "food_drink",
+      "rating_b": "online_boarding",
+      "raw_file": 1.0,
+      "cleaned": 0.2498
+    },
+    {
+      "rating_a": "food_drink",
+      "rating_b": "seat_comfort",
+      "raw_file": 1.0,
+      "cleaned": 0.5757
+    },
+    {
+      "rating_a": "food_drink",
+      "rating_b": "entertainment",
+      "raw_file": 1.0,
+      "cleaned": 0.6243
+    },
+    {
+      "rating_a": "food_drink",
+      "rating_b": "onboard_service",
+      "raw_file": 1.0,
+      "cleaned": 0.059
+    },
+    {
+      "rating_a": "food_drink",
+      "rating_b": "leg_room",
+      "raw_file": 1.0,
+      "cleaned": 0.0339
+    },
+    {
+      "rating_a": "food_drink",
+      "rating_b": "baggage",
+      "raw_file": 1.0,
+      "cleaned": 0.0351
+    },
+    {
+      "rating_a": "food_drink",
+      "rating_b": "checkin",
+      "raw_file": 1.0,
+      "cleaned": 0.0869
+    },
+    {
+      "rating_a": "food_drink",
+      "rating_b": "inflight_service",
+      "raw_file": 1.0,
+      "cleaned": 0.0336
+    },
+    {
+      "rating_a": "food_drink",
+      "rating_b": "cleanliness",
+      "raw_file": 1.0,
+      "cleaned": 0.6591
+    },
+    {
+      "rating_a": "online_boarding",
+      "rating_b": "seat_comfort",
+      "raw_file": 1.0,
+      "cleaned": 0.4395
+    },
+    {
+      "rating_a": "online_boarding",
+      "rating_b": "entertainment",
+      "raw_file": 1.0,
+      "cleaned": 0.2974
+    },
+    {
+      "rating_a": "online_boarding",
+      "rating_b": "onboard_service",
+      "raw_file": 1.0,
+      "cleaned": 0.1682
+    },
+    {
+      "rating_a": "online_boarding",
+      "rating_b": "leg_room",
+      "raw_file": 1.0,
+      "cleaned": 0.1339
+    },
+    {
+      "rating_a": "online_boarding",
+      "rating_b": "baggage",
+      "raw_file": 1.0,
+      "cleaned": 0.095
+    },
+    {
+      "rating_a": "online_boarding",
+      "rating_b": "checkin",
+      "raw_file": 1.0,
+      "cleaned": 0.2268
+    },
+    {
+      "rating_a": "online_boarding",
+      "rating_b": "inflight_service",
+      "raw_file": 1.0,
+      "cleaned": 0.0882
+    },
+    {
+      "rating_a": "online_boarding",
+      "rating_b": "cleanliness",
+      "raw_file": 1.0,
+      "cleaned": 0.3514
+    },
+    {
+      "rating_a": "seat_comfort",
+      "rating_b": "entertainment",
+      "raw_file": 1.0,
+      "cleaned": 0.6108
+    },
+    {
+      "rating_a": "seat_comfort",
+      "rating_b": "onboard_service",
+      "raw_file": 1.0,
+      "cleaned": 0.132
+    },
+    {
+      "rating_a": "seat_comfort",
+      "rating_b": "leg_room",
+      "raw_file": 1.0,
+      "cleaned": 0.1098
+    },
+    {
+      "rating_a": "seat_comfort",
+      "rating_b": "baggage",
+      "raw_file": 1.0,
+      "cleaned": 0.0745
+    },
+    {
+      "rating_a": "seat_comfort",
+      "rating_b": "checkin",
+      "raw_file": 1.0,
+      "cleaned": 0.1918
+    },
+    {
+      "rating_a": "seat_comfort",
+      "rating_b": "inflight_service",
+      "raw_file": 1.0,
+      "cleaned": 0.0692
+    },
+    {
+      "rating_a": "seat_comfort",
+      "rating_b": "cleanliness",
+      "raw_file": 1.0,
+      "cleaned": 0.6787
+    },
+    {
+      "rating_a": "entertainment",
+      "rating_b": "onboard_service",
+      "raw_file": 1.0,
+      "cleaned": 0.4201
+    },
+    {
+      "rating_a": "entertainment",
+      "rating_b": "leg_room",
+      "raw_file": 1.0,
+      "cleaned": 0.3022
+    },
+    {
+      "rating_a": "entertainment",
+      "rating_b": "baggage",
+      "raw_file": 1.0,
+      "cleaned": 0.3782
+    },
+    {
+      "rating_a": "entertainment",
+      "rating_b": "checkin",
+      "raw_file": 1.0,
+      "cleaned": 0.1208
+    },
+    {
+      "rating_a": "entertainment",
+      "rating_b": "inflight_service",
+      "raw_file": 1.0,
+      "cleaned": 0.4048
+    },
+    {
+      "rating_a": "entertainment",
+      "rating_b": "cleanliness",
+      "raw_file": 1.0,
+      "cleaned": 0.6917
+    },
+    {
+      "rating_a": "onboard_service",
+      "rating_b": "leg_room",
+      "raw_file": 1.0,
+      "cleaned": 0.3586
+    },
+    {
+      "rating_a": "onboard_service",
+      "rating_b": "baggage",
+      "raw_file": 1.0,
+      "cleaned": 0.5191
+    },
+    {
+      "rating_a": "onboard_service",
+      "rating_b": "checkin",
+      "raw_file": 1.0,
+      "cleaned": 0.244
+    },
+    {
+      "rating_a": "onboard_service",
+      "rating_b": "inflight_service",
+      "raw_file": 1.0,
+      "cleaned": 0.5506
+    },
+    {
+      "rating_a": "onboard_service",
+      "rating_b": "cleanliness",
+      "raw_file": 1.0,
+      "cleaned": 0.1231
+    },
+    {
+      "rating_a": "leg_room",
+      "rating_b": "baggage",
+      "raw_file": 1.0,
+      "cleaned": 0.3701
+    },
+    {
+      "rating_a": "leg_room",
+      "rating_b": "checkin",
+      "raw_file": 1.0,
+      "cleaned": 0.1543
+    },
+    {
+      "rating_a": "leg_room",
+      "rating_b": "inflight_service",
+      "raw_file": 1.0,
+      "cleaned": 0.3694
+    },
+    {
+      "rating_a": "leg_room",
+      "rating_b": "cleanliness",
+      "raw_file": 1.0,
+      "cleaned": 0.0978
+    },
+    {
+      "rating_a": "baggage",
+      "rating_b": "checkin",
+      "raw_file": 1.0,
+      "cleaned": 0.2331
+    },
+    {
+      "rating_a": "baggage",
+      "rating_b": "inflight_service",
+      "raw_file": 1.0,
+      "cleaned": 0.6285
+    },
+    {
+      "rating_a": "baggage",
+      "rating_b": "cleanliness",
+      "raw_file": 1.0,
+      "cleaned": 0.0957
+    },
+    {
+      "rating_a": "checkin",
+      "rating_b": "inflight_service",
+      "raw_file": 1.0,
+      "cleaned": 0.2372
+    },
+    {
+      "rating_a": "checkin",
+      "rating_b": "cleanliness",
+      "raw_file": 1.0,
+      "cleaned": 0.1795
+    },
+    {
+      "rating_a": "inflight_service",
+      "rating_b": "cleanliness",
+      "raw_file": 1.0,
+      "cleaned": 0.0887
+    }
+  ],
+  "lightgbm_gain_pct": {
+    "online_boarding": 28.29,
+    "wifi": 19.26,
+    "is_business_trip": 10.92,
+    "is_business_class": 7.85,
+    "entertainment": 5.09,
+    "is_loyal": 3.68,
+    "age": 2.61,
+    "baggage": 2.58,
+    "checkin": 2.41,
+    "seat_comfort": 2.18,
+    "gate_location": 1.96,
+    "inflight_service": 1.89,
+    "log_flight_distance": 1.86,
+    "leg_room": 1.85,
+    "online_booking": 1.68,
+    "cleanliness": 1.44,
+    "onboard_service": 1.42,
+    "time_convenience": 1.06,
+    "log_arrival_delay": 0.86,
+    "log_departure_delay": 0.52,
+    "food_drink": 0.41,
+    "is_male": 0.13,
+    "is_eco_plus": 0.04
+  },
+  "hyperparameters": {
+    "max_rating": 5,
+    "max_flight_distance": 5000.0,
+    "max_delay_minutes": 2000.0,
+    "n_folds": 5,
+    "logit_c": 1.0,
+    "lgbm_rounds": 400,
+    "lgbm_learning_rate": 0.05,
+    "lgbm_num_leaves": 63,
+    "lgbm_min_child_samples": 40,
+    "seed": 42
+  },
+  "figures": [
+    "apsat_audit_predictability.png",
+    "apsat_driver_priorities.png",
+    "apsat_wifi_rule_delays.png"
+  ]
+}
